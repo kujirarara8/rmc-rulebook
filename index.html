@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Codex | Rebel Muses Craft</title>
+  <meta property="og:title" content="The Codex — RMC Manifesto">
+  <meta property="og:description" content="REBEL MUSES CRAFTのマニフェスト。安心して挑戦できる場所を、ここから始めましょう。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1F3329">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F2EC;
+      --bg-cream: #FAF7F1;
+      --surface: #FFFFFF;
+      --text: #1A1F1B;
+      --text-muted: #6B6A63;
+      --text-soft: #8A8880;
+      --accent: #2F4A3A;
+      --accent-deep: #1F3329;
+      --accent-darker: #14241B;
+      --accent-light: #E5EDE7;
+      --accent-warm: #B47A50;
+      --accent-gold: #C8956A;
+      --accent-gold-soft: #E8D5BD;
+      --paper: #EDE7DA;
+      --line: #D8D2C5;
+      --line-soft: #E8E2D5;
+      --shadow-deep: 0 30px 60px -20px rgba(31,51,41,0.25);
+      --shadow-card: 0 1px 3px rgba(31,51,41,0.04), 0 8px 24px -8px rgba(31,51,41,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-weight: 300;
+      overflow-x: hidden;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 通常の本文段落は日本語禁則処理＋折り返し */
+    p {
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    /* 見出し類も折り返しを許可（見切れ防止） */
+    h1, h2, h3, h4 {
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    /* step/pillar等のeyebrow（英語見出し）が長い場合の折り返し */
+    .step-eyebrow,
+    .pillar-eyebrow,
+    .farewell-cta-eyebrow,
+    .index-intro-eyebrow,
+    .chapter-eyebrow,
+    .manifesto-eyebrow,
+    .alert-warning-label {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* nbクラス: 短い意味の塊を改行不可に */
+    .nb {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* nb-loose: 改行可能だが意味の塊として扱う */
+    .nb-loose {
+      display: inline-block;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(0,0,0,0.6) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, rgba(0,0,0,0.5) 1px, transparent 1px);
+      background-size: 3px 3px, 5px 5px;
+      mix-blend-mode: multiply;
+    }
+
+    /* ============================================ HEADER ============================================ */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245, 242, 236, 0.85);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      transition: background 0.3s;
+    }
+
+    .logo {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 22px; color: var(--accent-deep);
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 700;
+    }
+
+    .logo-mark { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+    .logo-mark svg { width: 100%; height: 100%; }
+
+    .progress-indicator {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--text-soft);
+      text-transform: uppercase;
+    }
+
+    .progress-indicator strong {
+      color: var(--accent-warm);
+      font-weight: 500;
+    }
+
+    /* ============================================ HERO ============================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 140px 48px 100px;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at top right, rgba(200,149,106,0.08), transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(47,74,58,0.06), transparent 50%),
+        var(--bg);
+    }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      position: relative; z-index: 2;
+    }
+
+    .hero-meta {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 40px;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px; letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-warm); font-weight: 500;
+    }
+
+    .hero-meta-line { width: 60px; height: 1px; background: var(--accent-warm); }
+
+    .hero h1 {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: clamp(40px, 9vw, 120px);
+      line-height: 1.25; letter-spacing: -0.03em;
+      color: var(--accent-deep);
+      margin-bottom: 32px;
+      max-width: 14ch;
+      font-weight: 700;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .hero h1 em {
+      font-style: italic; color: var(--accent-warm);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-weight: 600; display: inline-block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .hero-tagline {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px; color: var(--text);
+      font-weight: 400; max-width: 540px; line-height: 1.95;
+      margin-bottom: 40px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-break: strict;
+    }
+
+    .hero-pull {
+      display: flex; align-items: center; gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      max-width: 540px;
+    }
+
+    .hero-pull-quote {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic; font-size: 19px;
+      color: var(--accent-deep); line-height: 1.5; flex: 1;
+      font-weight: 500;
+    }
+
+    .hero-pull-mark {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 56px; color: var(--accent-warm);
+      line-height: 0.5; opacity: 0.7;
+      font-weight: 700;
+    }
+
+    .hero-decoration-tr,
+    .hero-decoration-bl,
+    .manifesto-decoration-1,
+    .manifesto-decoration-2 { display: none; }
+
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 11px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--text-soft);
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+
+    .scroll-indicator-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--text-soft), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ============================================ INDEX INTRO ============================================ */
+    .index-intro {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 48px 40px;
+      text-align: center;
+    }
+
+    .index-intro-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .index-intro h2 {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: clamp(24px, 4vw, 40px);
+      color: var(--accent-deep);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .index-intro h2 em {
+      font-style: italic;
+      color: var(--accent-warm);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+    }
+
+    .index-intro p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.95;
+    }
+
+    /* ============================================ CHAPTER (Collapsible) ============================================ */
+    .chapter {
+      position: relative;
+      border-top: 1px solid var(--line);
+      transition: background 0.4s ease;
+    }
+
+    .chapter-light { background: var(--bg); }
+    .chapter-cream { background: var(--bg-cream); }
+    .chapter-dark {
+      background: var(--accent-deep);
+      color: var(--bg-cream);
+      border-top-color: rgba(232, 213, 189, 0.12);
+    }
+
+    /* Chapter Header (Clickable) */
+    .chapter-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 56px 48px 48px;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: padding 0.4s ease, background 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+      color: inherit;
+      display: block;
+      max-width: 996px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .chapter-header:hover { background: rgba(200, 149, 106, 0.04); }
+    .chapter-dark .chapter-header:hover { background: rgba(200, 149, 106, 0.08); }
+
+    .chapter-header-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .chapter-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 64px;
+      color: var(--accent-warm);
+      line-height: 1;
+      opacity: 0.9;
+      flex-shrink: 0;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .chapter-dark .chapter-num { color: var(--accent-gold); }
+
+    .chapter:hover .chapter-num { transform: scale(1.05) rotate(-2deg); opacity: 1; }
+
+    .chapter-info { flex: 1; min-width: 0; }
+
+    .chapter-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .chapter-dark .chapter-eyebrow { color: var(--accent-gold); }
+
+    .chapter-title {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--accent-deep);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .chapter-dark .chapter-title { color: var(--bg-cream); }
+
+    .chapter-title em {
+      font-style: italic;
+      color: var(--accent-warm);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+    }
+
+    .chapter-dark .chapter-title em { color: var(--accent-gold); }
+
+    .chapter-preview {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-top: 10px;
+      max-width: 540px;
+      transition: opacity 0.3s;
+    }
+
+    .chapter-dark .chapter-preview { color: rgba(245, 242, 236, 0.65); }
+
+    /* Toggle Icon */
+    .chapter-toggle {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .chapter-dark .chapter-toggle { border-color: rgba(232, 213, 189, 0.3); }
+
+    .chapter-toggle::before,
+    .chapter-toggle::after {
+      content: '';
+      position: absolute;
+      background: var(--accent-warm);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chapter-dark .chapter-toggle::before,
+    .chapter-dark .chapter-toggle::after { background: var(--accent-gold); }
+
+    .chapter-toggle::before {
+      width: 14px; height: 1.5px;
+    }
+
+    .chapter-toggle::after {
+      width: 1.5px; height: 14px;
+    }
+
+    .chapter.open .chapter-toggle {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+      transform: rotate(135deg);
+    }
+
+    .chapter.open .chapter-toggle::before,
+    .chapter.open .chapter-toggle::after {
+      background: var(--bg-cream);
+    }
+
+    .chapter-dark.open .chapter-toggle {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .chapter-dark.open .chapter-toggle::before,
+    .chapter-dark.open .chapter-toggle::after {
+      background: var(--accent-deep);
+    }
+
+    .chapter-header:hover .chapter-toggle {
+      transform: scale(1.08);
+      border-color: var(--accent-warm);
+    }
+
+    .chapter.open .chapter-header:hover .chapter-toggle {
+      transform: rotate(135deg) scale(1.08);
+    }
+
+    /* Chapter Body (Collapsible) */
+    .chapter-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .chapter.open .chapter-body { max-height: 8000px; }
+
+    .chapter-body-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    }
+
+    .chapter.open .chapter-body-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-rule {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .chapter-rule-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .chapter-dark .chapter-rule-line { background: rgba(232, 213, 189, 0.15); }
+
+    .chapter-rule-mark { width: 24px; height: 24px; opacity: 0.4; }
+
+    .section-lead {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      max-width: 620px;
+      line-height: 2;
+      margin-bottom: 56px;
+      font-weight: 400;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .chapter-dark .section-lead { color: rgba(245, 242, 236, 0.85); }
+
+    /* ============================================ STEPS ============================================ */
+    .steps { display: flex; flex-direction: column; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.4s ease;
+    }
+
+    .step:last-child { border-bottom: none; }
+    .step:hover { transform: translateX(8px); }
+
+    .step-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 88px;
+      color: var(--accent);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      transition: color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0.9;
+      will-change: transform;
+      font-weight: 700;
+    }
+
+    .step:hover .step-num { color: var(--accent-warm); }
+
+    .step-content { padding-top: 16px; min-width: 0; }
+
+    .step-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .step-content h3 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: var(--accent-deep);
+      line-height: 1.4;
+    }
+
+    .step-content p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.95;
+      max-width: 540px;
+    }
+
+    .step-note {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent-warm);
+    }
+
+    .step-note::before { content: '✦'; font-style: normal; font-size: 11px; }
+
+    /* ============================================ RULES GRID (Dark) ============================================ */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(232, 213, 189, 0.12);
+      border: 1px solid rgba(232, 213, 189, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+
+    .rule-item {
+      background: var(--accent-deep);
+      padding: 36px 32px;
+      transition: background 0.3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rule-item:hover { background: var(--accent-darker); }
+
+    .rule-icon-frame {
+      width: 44px; height: 44px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-gold);
+      font-size: 18px;
+    }
+
+    .rule-item h3 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--bg-cream);
+      line-height: 1.5;
+    }
+
+    .rule-item p {
+      font-size: 13.5px;
+      color: rgba(245, 242, 236, 0.7);
+      line-height: 1.9;
+    }
+
+    .rule-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent-gold);
+      letter-spacing: 0.2em;
+      margin-bottom: -4px;
+    }
+
+    .content-rule-block {
+      background: rgba(245, 242, 236, 0.04);
+      border: 1px solid rgba(232, 213, 189, 0.18);
+      border-radius: 4px;
+      padding: 40px 36px;
+      position: relative;
+    }
+
+    .content-rule-block::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 36px; right: 36px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    }
+
+    .content-rule-block h3 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 19px;
+      color: var(--bg-cream);
+      margin-bottom: 14px;
+    }
+
+    .content-rule-block p {
+      font-size: 14px;
+      color: rgba(245, 242, 236, 0.78);
+      line-height: 1.95;
+    }
+
+    .alert-warning {
+      margin-top: 24px;
+      padding: 22px 28px;
+      background: rgba(180, 122, 80, 0.12);
+      border-left: 2px solid var(--accent-gold);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .alert-warning-label {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .alert-warning p {
+      font-size: 13px;
+      color: rgba(245, 242, 236, 0.85);
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* ============================================ PILLARS ============================================ */
+    .pillars { display: flex; flex-direction: column; }
+
+    .pillar-card {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 48px;
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+    }
+
+    .pillar-card:last-child { border-bottom: none; }
+
+    .pillar-card:nth-child(even) { grid-template-columns: 1fr 100px; }
+
+    .pillar-card:nth-child(even) .pillar-num-wrap { order: 2; text-align: right; }
+    .pillar-card:nth-child(even) .pillar-content { order: 1; text-align: right; }
+    .pillar-card:nth-child(even) .pillar-content .pillar-quote { margin-left: auto; }
+
+    .pillar-content { min-width: 0; }
+    .practice-content { min-width: 0; }
+    .farewell-content { min-width: 0; }
+
+    .pillar-num-wrap { position: relative; }
+
+    .pillar-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 130px;
+      color: var(--accent-warm);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      opacity: 0.95;
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+      will-change: transform;
+      font-weight: 800;
+    }
+
+    .pillar-num-roman {
+      position: absolute;
+      top: -8px; right: -2px;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--text-soft);
+    }
+
+    .pillar-card:nth-child(even) .pillar-num-roman { right: auto; left: -2px; }
+
+    .pillar-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .pillar-content h3 {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .pillar-content h3 em {
+      font-style: italic;
+      color: var(--accent-warm);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+    }
+
+    .pillar-content p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 2;
+      max-width: 580px;
+      font-weight: 400;
+    }
+
+    .pillar-card:nth-child(even) .pillar-content p { margin-left: auto; }
+
+    .pillar-quote {
+      margin-top: 24px;
+      padding: 18px 24px;
+      background: var(--bg-cream);
+      border-left: 2px solid var(--accent-warm);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--accent-deep);
+      max-width: 480px;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+
+    .pillar-quote:active {
+      background: var(--accent-warm) !important;
+      color: var(--bg-cream) !important;
+      transform: translateX(4px);
+    }
+
+    .pillar-card:nth-child(even) .pillar-quote {
+      border-left: none;
+      border-right: 2px solid var(--accent-warm);
+      text-align: right;
+    }
+
+    .pillar-card:nth-child(even) .pillar-quote:active { transform: translateX(-4px); }
+
+    .chapter-light .pillar-quote { background: var(--bg-cream); }
+
+    /* ============================================ PRACTICE CARDS ============================================ */
+    .practice-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+
+    .practice-card {
+      background: var(--surface);
+      border-radius: 4px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 32px;
+      align-items: flex-start;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .practice-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent-warm);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .practice-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-deep); }
+    .practice-card:hover::before { transform: scaleY(1); }
+
+    .practice-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 56px;
+      color: var(--accent-warm);
+      line-height: 1;
+      opacity: 0.9;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .practice-content h3 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--accent-deep);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .practice-content p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.95;
+      max-width: 480px;
+    }
+
+    .practice-example {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--accent-light);
+      border-radius: 4px;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent-deep);
+      line-height: 1.6;
+      max-width: 460px;
+    }
+
+    .practice-example::before {
+      content: 'e.g.';
+      font-style: normal;
+      font-weight: 600;
+      color: var(--accent-warm);
+      margin-right: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .practice-emblem {
+      width: 48px; height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--accent-warm);
+    }
+
+    /* ============================================ FAREWELL (退会) ============================================ */
+    .farewell-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+
+    .farewell-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 28px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+
+    .farewell-item:hover {
+      border-color: var(--accent-warm);
+      transform: translateX(4px);
+    }
+
+    .farewell-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 38px;
+      color: var(--accent-warm);
+      line-height: 1;
+      opacity: 0.9;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .farewell-content h3 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent-deep);
+      margin-bottom: 12px;
+    }
+
+    .farewell-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.95;
+      margin-bottom: 8px;
+    }
+
+    .farewell-example-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border-left: 2px solid var(--accent-warm);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.7;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .farewell-example-box strong {
+      color: var(--accent-warm);
+      font-weight: 500;
+    }
+
+    .farewell-list-services {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+
+    .farewell-list-services li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .farewell-list-services li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-warm);
+    }
+
+    .farewell-form-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .farewell-form-list li {
+      font-size: 13.5px;
+      color: var(--text);
+      padding: 8px 14px;
+      background: var(--bg-cream);
+      border-radius: 4px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .farewell-form-list li::before {
+      content: '①';
+      color: var(--accent-warm);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .farewell-form-list li:nth-child(2)::before { content: '②'; }
+    .farewell-form-list li:nth-child(3)::before { content: '③'; }
+    .farewell-form-list li:nth-child(4)::before { content: '④'; }
+
+    .farewell-cta {
+      margin-top: 32px;
+      padding: 36px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      border-radius: 6px;
+      color: var(--bg-cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .farewell-cta-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .farewell-cta h3 {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--bg-cream);
+    }
+
+    .farewell-cta p {
+      font-size: 13.5px;
+      color: rgba(245, 242, 236, 0.8);
+      margin-bottom: 24px;
+      line-height: 1.85;
+    }
+
+    .farewell-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 32px;
+      background: var(--accent-gold);
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .farewell-cta-btn:hover {
+      background: var(--bg-cream);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .farewell-cta-btn-arrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+
+    .farewell-cta-btn:hover .farewell-cta-btn-arrow { transform: translateX(4px); }
+
+    .farewell-thanks {
+      margin-top: 40px;
+      padding: 28px 32px;
+      background: rgba(200, 149, 106, 0.06);
+      border-radius: 6px;
+      text-align: center;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--accent-deep);
+      line-height: 1.7;
+    }
+
+    /* ============================================ MANIFESTO ============================================ */
+    .manifesto-section {
+      background: var(--accent-darker);
+      color: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      padding: 140px 48px;
+    }
+
+    .manifesto-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(200,149,106,0.15), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(180,122,80,0.10), transparent 50%);
+    }
+
+    .manifesto-inner {
+      max-width: 820px; margin: 0 auto;
+      position: relative; z-index: 2; text-align: center;
+    }
+
+    .manifesto-eyebrow {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .manifesto-divider {
+      width: 60px; height: 1px;
+      background: var(--accent-gold);
+      margin: 0 auto 48px;
+    }
+
+    .manifesto h2 {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--bg-cream);
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+
+    .manifesto h2 em {
+      font-style: italic;
+      color: var(--accent-gold);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+    }
+
+    .manifesto-line {
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .manifesto-line {
+        white-space: nowrap;
+      }
+    }
+
+    .manifesto-body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 17px;
+      line-height: 2.1;
+      color: rgba(245, 242, 236, 0.88);
+      margin-bottom: 28px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-align: center;
+      hanging-punctuation: allow-end;
+    }
+
+    /* 各文を inline-block で固めて、句読点が次行に行くのを防止 */
+    .manifesto-body .nb {
+      display: inline-block;
+    }
+
+    .manifesto-mark {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 100px;
+      color: var(--accent-gold);
+      line-height: 0.5;
+      opacity: 0.4;
+      margin: 32px 0;
+      display: block;
+      font-weight: 700;
+    }
+
+    .manifesto-signature {
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(232, 213, 189, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .manifesto-signature-mark {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--accent-gold);
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .manifesto-signature-text {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 236, 0.6);
+    }
+
+    /* ============================================ FOOTER ============================================ */
+    footer {
+      background: var(--accent-darker);
+      color: rgba(245, 242, 236, 0.5);
+      padding: 56px 48px 48px;
+      text-align: center;
+      border-top: 1px solid rgba(232, 213, 189, 0.1);
+    }
+
+    footer p {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      margin: 0;
+    }
+
+    footer p + p { margin-top: 12px; font-size: 13px; }
+
+    footer strong { color: var(--accent-gold); font-weight: 500; }
+
+    /* ============================================ TACTILE / HAPTIC ============================================ */
+    .tactile {
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tactile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 200px at var(--touch-x, 50%) var(--touch-y, 50%),
+        rgba(200, 149, 106, 0.18),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      border-radius: inherit;
+      z-index: 0;
+    }
+
+    .tactile.glowing::before { opacity: 1; }
+
+    .chapter-dark .tactile::before {
+      background: radial-gradient(
+        circle 180px at var(--touch-x, 50%) var(--touch-y, 50%),
+        rgba(200, 149, 106, 0.28),
+        transparent 60%
+      );
+    }
+
+    .tactile > * { position: relative; z-index: 1; }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 149, 106, 0.4), rgba(200, 149, 106, 0.1));
+      transform: scale(0);
+      animation: rippleAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .chapter-dark .ripple {
+      background: radial-gradient(circle, rgba(232, 213, 189, 0.5), rgba(232, 213, 189, 0.1));
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* ============================================ SEARCH ============================================ */
+    .search-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--accent-deep);
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .search-toggle:hover {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+      color: var(--bg-cream);
+      transform: scale(1.05);
+    }
+
+    .search-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.5;
+    }
+
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 51, 41, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      z-index: 300;
+      pointer-events: none;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .search-overlay.open {
+      background: rgba(31, 51, 41, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: auto;
+    }
+
+    .search-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 301;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 20px 50px -10px rgba(31, 51, 41, 0.2);
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .search-panel.open {
+      transform: translateY(0);
+    }
+
+    .search-panel-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 48px 40px;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .search-input-wrap svg.search-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-warm);
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--accent-deep);
+      padding: 8px 0;
+      letter-spacing: 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-soft);
+      font-weight: 300;
+    }
+
+    .search-clear {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--line);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .search-clear.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-clear:hover {
+      background: var(--accent-warm);
+      color: var(--bg-cream);
+    }
+
+    .search-close {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .search-close:hover {
+      background: var(--accent-deep);
+      color: var(--bg-cream);
+      border-color: var(--accent-deep);
+    }
+
+    .search-results {
+      margin-top: 24px;
+      min-height: 60px;
+    }
+
+    .search-result-summary {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .search-result-summary strong {
+      color: var(--accent-warm);
+      font-weight: 700;
+    }
+
+    .search-result-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--accent-deep);
+      transition: all 0.25s ease;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .search-result-item:hover {
+      border-color: var(--accent-warm);
+      transform: translateX(4px);
+      background: var(--surface);
+    }
+
+    .search-result-item-num {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      min-width: 32px;
+    }
+
+    .search-result-item-title {
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .search-result-item-count {
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
+      padding: 4px 10px;
+      background: var(--bg);
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .search-no-result {
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--bg-cream);
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+    }
+
+    .search-no-result strong {
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+
+    .search-suggestions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-suggestion-label {
+      width: 100%;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .search-suggestion {
+      padding: 6px 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      font-size: 12px;
+      color: var(--accent-deep);
+      cursor: pointer;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .search-suggestion:hover {
+      background: var(--accent-warm);
+      color: var(--bg-cream);
+      border-color: var(--accent-warm);
+    }
+
+    /* Highlighted matched text - 通常マッチ */
+    mark.search-highlight {
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(255, 213, 0, 0.55) 50%,
+        rgba(255, 213, 0, 0.55) 92%,
+        transparent 92%
+      );
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: all 0.3s ease;
+      scroll-margin-top: 100px;
+    }
+
+    .chapter-dark mark.search-highlight {
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(255, 213, 0, 0.45) 50%,
+        rgba(255, 213, 0, 0.45) 92%,
+        transparent 92%
+      );
+      color: #FFE89A;
+      font-weight: 700;
+    }
+
+    /* アクティブ（現在フォーカスされている）マッチ */
+    mark.search-highlight.active {
+      background: rgba(255, 200, 0, 0.95);
+      color: var(--accent-deep) !important;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      box-shadow:
+        0 0 0 4px rgba(255, 200, 0, 0.3),
+        0 4px 16px rgba(255, 200, 0, 0.4);
+      animation: pulseActive 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chapter-dark mark.search-highlight.active {
+      background: #FFD500;
+      color: #1A1F1B !important;
+      box-shadow:
+        0 0 0 4px rgba(255, 213, 0, 0.4),
+        0 4px 24px rgba(255, 213, 0, 0.5);
+    }
+
+    @keyframes pulseActive {
+      0%, 100% {
+        box-shadow:
+          0 0 0 4px rgba(255, 200, 0, 0.3),
+          0 4px 16px rgba(255, 200, 0, 0.4);
+      }
+      50% {
+        box-shadow:
+          0 0 0 8px rgba(255, 200, 0, 0.15),
+          0 4px 24px rgba(255, 200, 0, 0.6);
+      }
+    }
+
+    /* Search Active Indicator (検索中バッジ) */
+    .search-active-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--accent-deep);
+      color: var(--bg-cream);
+      border-radius: 100px;
+      box-shadow: 0 8px 24px rgba(31, 51, 41, 0.25);
+      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .search-active-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .search-active-banner-query {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .search-active-banner-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      height: 22px;
+      background: rgba(232, 213, 189, 0.15);
+      border-radius: 12px;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: rgba(245, 242, 236, 0.85);
+    }
+
+    .search-active-banner-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .search-nav-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: rgba(232, 213, 189, 0.12);
+      color: var(--bg-cream);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .search-nav-btn:hover {
+      background: var(--accent-gold);
+      color: var(--accent-deep);
+    }
+
+    .search-nav-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke-width: 2.5;
+    }
+
+    .search-banner-close {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: rgba(245, 242, 236, 0.6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .search-banner-close:hover { color: var(--bg-cream); }
+
+    /* Body lock when search open */
+    body.search-active {
+      overflow: hidden;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 900px) {
+      .search-panel-inner {
+        padding: 18px 24px 32px;
+      }
+
+      .search-input {
+        font-size: 16px;
+      }
+
+      .search-toggle {
+        width: 36px;
+        height: 36px;
+      }
+
+      .search-active-banner {
+        top: 70px;
+        left: 12px;
+        right: 12px;
+        transform: translateY(-20px);
+        font-size: 12px;
+        padding: 8px 12px;
+        gap: 8px;
+        max-width: calc(100vw - 24px);
+        width: auto;
+      }
+
+      .search-active-banner.visible {
+        transform: translateY(0);
+      }
+
+      .search-active-banner > span:first-child {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .search-active-banner-counter {
+        font-size: 10px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      .search-nav-btn {
+        width: 24px;
+        height: 24px;
+      }
+
+      mark.search-highlight.active {
+        scroll-margin-top: 140px;
+      }
+    }
+
+    /* ============================================ REVEAL ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    section[id] { scroll-margin-top: 80px; }
+
+    /* ============================================ RESPONSIVE ============================================ */
+    @media (max-width: 900px) {
+      header { padding: 0 20px; }
+      .progress-indicator { font-size: 11px; letter-spacing: 0.15em; }
+      .hero { padding: 100px 28px 80px; min-height: auto; }
+      .hero h1 {
+        font-size: clamp(38px, 10vw, 64px);
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        max-width: none;
+      }
+      .hero-tagline { font-size: 14.5px; line-height: 1.95; }
+      .hero-pull-quote { font-size: 16px; line-height: 1.55; }
+      .hero-meta { font-size: 12px; }
+      .scroll-indicator { display: none; }
+
+      .index-intro { padding: 60px 24px 30px; }
+
+      .chapter-header { padding: 40px 24px 32px; }
+      .chapter-header-inner { gap: 14px; align-items: flex-start; }
+      .chapter-num { font-size: 36px; line-height: 1.1; padding-top: 18px; }
+      .chapter-title { font-size: clamp(22px, 5.5vw, 28px); line-height: 1.45; }
+      .chapter-toggle { width: 40px; height: 40px; margin-top: 14px; flex-shrink: 0; }
+      .chapter-preview { font-size: 13px; margin-top: 8px; line-height: 1.7; }
+
+      .chapter-body-inner { padding: 0 20px 60px; }
+
+      .step { grid-template-columns: 64px 1fr; gap: 16px; padding: 28px 0; }
+      .step-num { font-size: 48px; }
+      .step-content { padding-top: 8px; }
+      .step-content h3 { font-size: 17px; line-height: 1.5; }
+      .step-content p { font-size: 13.5px; line-height: 1.85; }
+      .step-eyebrow { font-size: 10px; letter-spacing: 0.15em; word-break: break-word; }
+
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-item { padding: 28px 22px; }
+      .rule-item h3 { font-size: 15.5px; line-height: 1.5; }
+      .rule-item p { font-size: 12.5px; line-height: 1.85; }
+
+      .pillar-card {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+        padding: 40px 0;
+      }
+
+      .pillar-card:nth-child(even) .pillar-content,
+      .pillar-card:nth-child(even) .pillar-num-wrap { order: unset; text-align: left; }
+      .pillar-card:nth-child(even) .pillar-content p,
+      .pillar-card:nth-child(even) .pillar-quote { margin-left: 0; }
+      .pillar-card:nth-child(even) .pillar-quote {
+        border-right: none; border-left: 2px solid var(--accent-warm); text-align: left;
+      }
+
+      .pillar-num { font-size: 72px; }
+      .pillar-card:nth-child(even) .pillar-num-roman { right: auto; left: 100px; }
+
+      .pillar-content h3 { font-size: 22px; line-height: 1.45; }
+      .pillar-content p { font-size: 14px; line-height: 1.95; }
+      .pillar-eyebrow { font-size: 10px; letter-spacing: 0.15em; word-break: break-word; }
+      .pillar-quote { font-size: 14.5px; line-height: 1.6; padding: 14px 18px; }
+
+      .practice-card {
+        grid-template-columns: 56px 1fr;
+        padding: 22px 18px;
+        gap: 14px;
+      }
+
+      .practice-emblem { display: none; }
+      .practice-num { font-size: 38px; }
+      .practice-content h3 { font-size: 16.5px; line-height: 1.5; }
+      .practice-content p { font-size: 13px; line-height: 1.85; }
+      .practice-example { font-size: 12.5px; padding: 11px 14px; line-height: 1.65; }
+
+      .farewell-item { grid-template-columns: 40px 1fr; gap: 14px; padding: 22px 18px; }
+      .farewell-num { font-size: 28px; }
+      .farewell-content h3 { font-size: 15.5px; line-height: 1.5; }
+      .farewell-content p { font-size: 13px; line-height: 1.85; }
+      .farewell-example-box { font-size: 12px; padding: 12px 14px; line-height: 1.7; }
+      .farewell-list-services { grid-template-columns: 1fr; }
+      .farewell-list-services li { font-size: 12.5px; }
+      .farewell-form-list li { font-size: 12.5px; padding: 8px 12px; }
+      .farewell-cta { padding: 28px 22px; }
+      .farewell-cta h3 { font-size: 19px; line-height: 1.5; }
+      .farewell-cta p { font-size: 13px; }
+      .farewell-cta-btn { padding: 12px 24px; font-size: 13px; }
+      .farewell-thanks { padding: 22px 20px; font-size: 14px; line-height: 1.7; }
+
+      .content-rule-block { padding: 28px 22px; }
+      .content-rule-block h3 { font-size: 16px; line-height: 1.5; }
+      .content-rule-block p { font-size: 13px; line-height: 1.85; }
+      .alert-warning { padding: 18px 20px; }
+      .alert-warning p { font-size: 12px; line-height: 1.8; }
+
+      .manifesto-section { padding: 100px 28px; }
+      .manifesto h2 { font-size: clamp(22px, 6vw, 32px); line-height: 1.55; }
+      .manifesto-body { font-size: 14px; line-height: 2; padding: 0 4px; }
+
+      .section-lead { font-size: 14px; line-height: 1.95; }
+
+      footer { padding: 40px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .progress-indicator { display: none; }
+      .logo { font-size: 18px; }
+      .logo-mark { width: 22px; height: 22px; }
+      .hero-meta { font-size: 11px; }
+      .hero-meta-line { width: 36px; }
+      .chapter-num { font-size: 36px; }
+      .chapter-toggle { width: 36px; height: 36px; }
+      .chapter-toggle::before { width: 12px; }
+      .chapter-toggle::after { height: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1"/>
+          <path d="M16 6 C 11 11, 11 21, 16 26 C 21 21, 21 11, 16 6 Z" fill="#C8956A" opacity="0.7"/>
+          <path d="M16 6 L 16 26" stroke="currentColor" stroke-width="0.8"/>
+        </svg>
+      </span>
+      RMC
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <div class="progress-indicator">
+        <span id="progress-current">0</span> <strong>/ 5</strong> Chapters opened
+      </div>
+      <button class="search-toggle" id="searchToggle" aria-label="検索を開く">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay"></div>
+
+  <!-- SEARCH ACTIVE BANNER (検索中表示) -->
+  <div class="search-active-banner" id="searchActiveBanner">
+    <span>「<span class="search-active-banner-query" id="searchActiveQuery"></span>」で検索中</span>
+    <span class="search-active-banner-counter" id="searchActiveCounter">1 / 1</span>
+    <div class="search-active-banner-nav">
+      <button class="search-nav-btn" id="searchNavPrev" aria-label="前のマッチ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <button class="search-nav-btn" id="searchNavNext" aria-label="次のマッチ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+    <button class="search-banner-close" id="searchBannerClose" aria-label="検索を終了">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- SEARCH PANEL -->
+  <div class="search-panel" id="searchPanel" role="dialog" aria-label="ルールブック内検索">
+    <div class="search-panel-inner">
+      <div class="search-input-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="調べたいキーワードを入力..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button class="search-clear" id="searchClear" aria-label="クリア">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+        <button class="search-close" id="searchClose">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-suggestions">
+          <div class="search-suggestion-label">よく検索される項目</div>
+          <button class="search-suggestion" data-query="退会">退会</button>
+          <button class="search-suggestion" data-query="自己紹介">自己紹介</button>
+          <button class="search-suggestion" data-query="月報">月報</button>
+          <button class="search-suggestion" data-query="添削">添削</button>
+          <button class="search-suggestion" data-query="動画">動画教材</button>
+          <button class="search-suggestion" data-query="LINE">公式LINE</button>
+          <button class="search-suggestion" data-query="目標">目標</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta reveal in">
+        <span>Volume I</span>
+        <span class="hero-meta-line"></span>
+        <span>The Codex of RMC</span>
+      </div>
+
+      <h1 class="reveal in reveal-delay-1">
+        趣味を超える挑戦を、<br>
+        <em>本気で応援する。</em>
+      </h1>
+
+      <p class="hero-tagline reveal in reveal-delay-2">
+        REBEL MUSES CRAFTは、安心して学び・行動し・挑戦できる環境を守るためのガイドラインを、ここにまとめています。ご入会後、必ずご一読ください。
+      </p>
+
+      <div class="hero-pull reveal in reveal-delay-3">
+        <span class="hero-pull-mark">"</span>
+        <p class="hero-pull-quote">動いた人にしか、見えない景色がある。</p>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Tap to open chapters</span>
+      <span class="scroll-indicator-line"></span>
+    </div>
+  </div>
+
+  <!-- INDEX INTRO -->
+  <div class="index-intro">
+    <div class="index-intro-eyebrow reveal">Table of Contents</div>
+    <h2 class="reveal">読みたい<em>章</em>を、開いてください</h2>
+    <p class="reveal">下の章タイトルをタップすると、内容が開きます。<br>知りたい部分から、自由にどうぞ。</p>
+  </div>
+
+  <!-- ===== CHAPTER I - 最初の一歩 ===== -->
+  <section class="chapter chapter-light" id="start" data-chapter="1">
+    <button class="chapter-header" type="button">
+      <div class="chapter-header-inner">
+        <div class="chapter-num">I.</div>
+        <div class="chapter-info">
+          <div class="chapter-eyebrow">Chapter One</div>
+          <h2 class="chapter-title">最初の<em>一歩</em></h2>
+          <p class="chapter-preview">入会後にやるべき5つのスタートステップ。自己紹介、アンケート、表示名変更、月報報告、動画教材＆添削会への参加。</p>
+        </div>
+        <div class="chapter-toggle"></div>
+      </div>
+    </button>
+    <div class="chapter-body">
+      <div class="chapter-body-inner">
+        <div class="chapter-rule">
+          <span class="chapter-rule-line"></span>
+          <svg class="chapter-rule-mark" viewBox="0 0 24 24" fill="none" stroke="#C8956A" stroke-width="1">
+            <path d="M12 2 L 14 10 L 22 12 L 14 14 L 12 22 L 10 14 L 2 12 L 10 10 Z" fill="#C8956A" opacity="0.6"/>
+          </svg>
+          <span class="chapter-rule-line"></span>
+        </div>
+        <p class="section-lead">RMCに入会したら、まずこのフローを進めてください。コミュニティに溶け込み、サロンを最大限に使い倒すための、5つのスタートステップ。</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-eyebrow">Introduce yourself</div>
+              <h3>自己紹介部屋に投稿する</h3>
+              <p>すでに入会している仲間たちの自己紹介を参考に、自分の自己紹介を投稿してください。Discordでの発言に慣れる、最初のステップです。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-eyebrow">Answer the questionnaire</div>
+              <h3>初回アンケートに回答する</h3>
+              <p>あなたの状況・ジャンルに合わせて、講師陣がコミュニティを最適化します。回答が確認できたら、それぞれのコミュニティへご案内します。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-eyebrow">Set your name</div>
+              <h3>表示名を「あだ名 + ショップ名」に変更</h3>
+              <p>Discord上の表示名を「あだ名 + ショップ名」に変更してください。仲間からも認識されやすくなり、自分のショップ露出にも繋がります。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-eyebrow">File your monthly report</div>
+              <h3>月報報告で、現状と目標を共有する</h3>
+              <p>今月の振り返りと、来月の目標を共有してください。入会前に目標がなかった方は、これまでの行動をまとめて、ここから新しく目標を立ててください。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <div class="step-eyebrow">Use the salon to the fullest</div>
+              <h3>動画教材を観て、添削会へ参加する</h3>
+              <p>動画を観たら、その日のうちに1つでも実装してください。そして添削会で講師から直接フィードバックを受け取り、改善していきます。</p>
+              <div class="step-note">動画はサロン在籍期間中のみ視聴可能</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER II - 掟 ===== -->
+  <section class="chapter chapter-dark" id="code" data-chapter="2">
+    <button class="chapter-header" type="button">
+      <div class="chapter-header-inner">
+        <div class="chapter-num">II.</div>
+        <div class="chapter-info">
+          <div class="chapter-eyebrow">Chapter Two</div>
+          <h2 class="chapter-title">RMCの<em>掟</em></h2>
+          <p class="chapter-preview">サロン内で守る4つのルールと、コンテンツ取り扱いについて。違反した場合の対応も記載しています。</p>
+        </div>
+        <div class="chapter-toggle"></div>
+      </div>
+    </button>
+    <div class="chapter-body">
+      <div class="chapter-body-inner">
+        <div class="chapter-rule">
+          <span class="chapter-rule-line"></span>
+          <svg class="chapter-rule-mark" viewBox="0 0 24 24" fill="none" stroke="#C8956A" stroke-width="1">
+            <path d="M12 2 L 14 10 L 22 12 L 14 14 L 12 22 L 10 14 L 2 12 L 10 10 Z" fill="#C8956A" opacity="0.6"/>
+          </svg>
+          <span class="chapter-rule-line"></span>
+        </div>
+        <p class="section-lead">サロンは、メンバー全員が安心して挑戦できる場所であるべきです。以下4つの掟は、その環境を守るための共通ルールです。違反した場合の対応もあわせて記載しています。</p>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <div class="rule-num">i.</div>
+            <div class="rule-icon-frame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 21l-7.5-4.5V8L12 3l7.5 5v8.5L12 21z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3>すべてのメンバーに、敬意と礼儀を</h3>
+            <p>業種・規模・経験に関わらず、誰に対しても丁寧に接してください。お互いを尊重する姿勢が、サロン運営の前提条件です。</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">ii.</div>
+            <div class="rule-icon-frame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <h3>ハラスメント・差別・誹謗中傷の禁止</h3>
+            <p>偏見的・差別的な発言、誹謗中傷、攻撃的な言動は一切禁止します。見かけた場合は、運営までご連絡ください。</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">iii.</div>
+            <div class="rule-icon-frame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 12h6l3-9 3 18 3-9h3"/>
+              </svg>
+            </div>
+            <h3>荒らし・スパム・詐欺行為は厳禁</h3>
+            <p>営業目的の無断勧誘、スパム投稿、詐欺行為は厳禁です。違反した場合、即時退会処分の対象となります。</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-num">iv.</div>
+            <div class="rule-icon-frame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="5" y="11" width="14" height="10" rx="1"/>
+                <path d="M8 11V7a4 4 0 1 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>個人情報の無断共有は禁止</h3>
+            <p>他のメンバーの本名・住所・連絡先などを、本人の許可なく共有することは禁止です。SNSやブログへの転載も同様に禁止です。</p>
+          </div>
+        </div>
+
+        <div class="content-rule-block">
+          <h3>コンテンツの取り扱いについて</h3>
+          <p>サロン内で共有された資料・動画・ノウハウ・会話内容を、無断で外部に転載・公開することは禁止です。SNS・ブログ・YouTube・他コミュニティ等への持ち出しはすべて該当します。</p>
+          <div class="alert-warning">
+            <div class="alert-warning-label">If violated</div>
+            <p>これらの禁止事項に違反し、サロン・講師・他メンバーに損害が発生した場合は、法的措置や損害賠償請求を行う可能性があります。皆さんが安心して挑戦できる場を守るためのルールです。ご協力をお願いいたします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER III - 五つの柱 ===== -->
+  <section class="chapter chapter-light" id="pillars" data-chapter="3">
+    <button class="chapter-header" type="button">
+      <div class="chapter-header-inner">
+        <div class="chapter-num">III.</div>
+        <div class="chapter-info">
+          <div class="chapter-eyebrow">Chapter Three</div>
+          <h2 class="chapter-title">五つの<em>柱</em></h2>
+          <p class="chapter-preview">RMCで成果を出す仲間が共通して持つ5つの思考の軸。技術より先に身につけるべきマインドセット。</p>
+        </div>
+        <div class="chapter-toggle"></div>
+      </div>
+    </button>
+    <div class="chapter-body">
+      <div class="chapter-body-inner">
+        <div class="chapter-rule">
+          <span class="chapter-rule-line"></span>
+          <svg class="chapter-rule-mark" viewBox="0 0 24 24" fill="none" stroke="#C8956A" stroke-width="1">
+            <path d="M12 2 L 14 10 L 22 12 L 14 14 L 12 22 L 10 14 L 2 12 L 10 10 Z" fill="#C8956A" opacity="0.6"/>
+          </svg>
+          <span class="chapter-rule-line"></span>
+        </div>
+        <p class="section-lead">RMCで成果を出している仲間が、共通して持っている思考の軸です。技術や知識の前に、まずこの5つを意識して行動してください。</p>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-num-wrap"><div class="pillar-num">01<span class="pillar-num-roman">I.</span></div></div>
+            <div class="pillar-content">
+              <div class="pillar-eyebrow">Take initiative</div>
+              <h3>受け身を手放し、<br><em>自分から動く</em></h3>
+              <p>成果は、待っているだけではやってきません。「誰かが教えてくれるのを待つ」のではなく、必要な情報を自分から取りに行き、学び、即行動に移す人が、最速で結果を掴みます。</p>
+              <div class="pillar-quote">必要な情報は、自分から取りに行く。<br>学んだことは、即行動に移す。</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num-wrap"><div class="pillar-num">02<span class="pillar-num-roman">II.</span></div></div>
+            <div class="pillar-content">
+              <div class="pillar-eyebrow">Start before ready</div>
+              <h3>完璧を求めず、<br><em>まず一歩を踏み出す</em></h3>
+              <p>完璧な準備なんて、この先も訪れません。成功する人は「不完全なまま始めて、動きながら磨き続ける」人。迷う時間より、一歩踏み出す勇気が、未来を変えます。</p>
+              <div class="pillar-quote">迷う時間より、<br>一歩踏み出す勇気が、未来を変える。</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num-wrap"><div class="pillar-num">03<span class="pillar-num-roman">III.</span></div></div>
+            <div class="pillar-content">
+              <div class="pillar-eyebrow">Give first</div>
+              <h3>欲しいものは、<br><em>まず自分から与える</em></h3>
+              <p>自分が得たいなら、まず先に与える。情報・経験・気づきを惜しみなく共有することで、仲間の成長を加速させ、それが回り回って自分の成長にもつながります。与えることは、最強の自己投資です。</p>
+              <div class="pillar-quote">与えることは、<br>最強の自己投資。</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num-wrap"><div class="pillar-num">04<span class="pillar-num-roman">IV.</span></div></div>
+            <div class="pillar-content">
+              <div class="pillar-eyebrow">Invest in your future</div>
+              <h3>時間と労力を、<br><em>未来に投資する</em></h3>
+              <p>「できない理由」を探すのは簡単です。でも、夢を叶える人は「どうすればできるか？」しか考えません。時間・お金・労力を、自分の未来のために惜しまず投資しましょう。</p>
+              <div class="pillar-quote">夢を叶える人は<br>「どうすればできるか？」しか考えない。</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num-wrap"><div class="pillar-num">05<span class="pillar-num-roman">V.</span></div></div>
+            <div class="pillar-content">
+              <div class="pillar-eyebrow">Own your future</div>
+              <h3>自分の未来に、<br><em>責任を持つ</em></h3>
+              <p>他人や環境に未来を委ねるのは、もう終わりにしましょう。選ぶのも、動くのも、自分。だからこそ掴める景色があります。あなたの人生は、あなたの選択で変えられる。</p>
+              <div class="pillar-quote">あなたの人生は、<br>あなたの選択で変えられる。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER IV - 日々の実践 ===== -->
+  <section class="chapter chapter-cream" id="practice" data-chapter="4">
+    <button class="chapter-header" type="button">
+      <div class="chapter-header-inner">
+        <div class="chapter-num">IV.</div>
+        <div class="chapter-info">
+          <div class="chapter-eyebrow">Chapter Four</div>
+          <h2 class="chapter-title">日々の<em>実践</em></h2>
+          <p class="chapter-preview">日々の行動に落とし込むための3つの指針。目標の立て方、アウトプットの頻度、継続の重要性。</p>
+        </div>
+        <div class="chapter-toggle"></div>
+      </div>
+    </button>
+    <div class="chapter-body">
+      <div class="chapter-body-inner">
+        <div class="chapter-rule">
+          <span class="chapter-rule-line"></span>
+          <svg class="chapter-rule-mark" viewBox="0 0 24 24" fill="none" stroke="#C8956A" stroke-width="1">
+            <path d="M12 2 L 14 10 L 22 12 L 14 14 L 12 22 L 10 14 L 2 12 L 10 10 Z" fill="#C8956A" opacity="0.6"/>
+          </svg>
+          <span class="chapter-rule-line"></span>
+        </div>
+        <p class="section-lead">考え方が整ったら、次は具体的な行動に落とし込みます。RMCで結果を出すための、3つの行動指針です。</p>
+
+        <div class="practice-grid">
+          <div class="practice-card">
+            <div class="practice-num">01</div>
+            <div class="practice-content">
+              <h3>目標は、必ず数字で立てる</h3>
+              <p>ただ「頑張る」では、何も決まっていないのと同じ。数値と期限を決めましょう。曖昧な目標は、曖昧な結果しか生みません。</p>
+              <div class="practice-example">3ヶ月で売上◯万円。そのために今月は◯◯を×回行う。</div>
+            </div>
+            <div class="practice-emblem">i.</div>
+          </div>
+          <div class="practice-card">
+            <div class="practice-num">02</div>
+            <div class="practice-content">
+              <h3>学びは、即アウトプット</h3>
+              <p>インプットはスタートラインに過ぎません。学んだら、その日のうちに誰かに話す・行動に移す・作品や発信に反映させる。</p>
+              <div class="practice-example">動画を見たら、その日のうちに1つ実装する。それがRMC流。</div>
+            </div>
+            <div class="practice-emblem">ii.</div>
+          </div>
+          <div class="practice-card">
+            <div class="practice-num">03</div>
+            <div class="practice-content">
+              <h3>とにかく、止まらない</h3>
+              <p>どんなに小さくても構いません。1日1行動を積み重ねた人が、最終的に結果を出します。スピードより、止まらないことが重要です。</p>
+              <div class="practice-example">ペースより、止まらないこと。継続が、最強の戦略。</div>
+            </div>
+            <div class="practice-emblem">iii.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER V - 退会について ===== -->
+  <section class="chapter chapter-light" id="farewell" data-chapter="5">
+    <button class="chapter-header" type="button">
+      <div class="chapter-header-inner">
+        <div class="chapter-num">V.</div>
+        <div class="chapter-info">
+          <div class="chapter-eyebrow">Chapter Five</div>
+          <h2 class="chapter-title">退会について</h2>
+          <p class="chapter-preview">退会のご連絡前に、必ずこの章をご確認ください。期限・手続き・再入会についてまとめています。</p>
+        </div>
+        <div class="chapter-toggle"></div>
+      </div>
+    </button>
+    <div class="chapter-body">
+      <div class="chapter-body-inner">
+        <div class="chapter-rule">
+          <span class="chapter-rule-line"></span>
+          <svg class="chapter-rule-mark" viewBox="0 0 24 24" fill="none" stroke="#C8956A" stroke-width="1">
+            <path d="M12 2 L 14 10 L 22 12 L 14 14 L 12 22 L 10 14 L 2 12 L 10 10 Z" fill="#C8956A" opacity="0.6"/>
+          </svg>
+          <span class="chapter-rule-line"></span>
+        </div>
+        <p class="section-lead">退会をご希望の場合は、必ず下記内容をご確認の上、公式LINEよりご連絡をお願いいたします。手続きには期限がありますので、お早めにご確認ください。</p>
+
+        <div class="farewell-list">
+          <div class="farewell-item">
+            <div class="farewell-num">01</div>
+            <div class="farewell-content">
+              <h3>退会申請の期限について</h3>
+              <p>退会をご希望の場合は、次回決済日の属する月の前月末日までに、公式LINEよりご連絡ください。期限を過ぎた場合は、次回決済後の退会処理となりますので、あらかじめご了承ください。</p>
+              <div class="farewell-example-box">
+                <strong>例：</strong>決済日が「4月15日」の場合 →「3月31日まで」にご連絡ください。<br>
+                <strong>処理期間：</strong>ご連絡をいただいてから2〜3営業日以内に対応いたします。<br>
+                <strong>初回契約：</strong>初回3ヶ月契約のため、3回目の決済が終了した方のみ退会可能です。
+              </div>
+            </div>
+          </div>
+
+          <div class="farewell-item">
+            <div class="farewell-num">02</div>
+            <div class="farewell-content">
+              <h3>退会後の利用について</h3>
+              <p>退会処理が完了した時点で、以下すべてのサービスがご利用いただけなくなります。</p>
+              <ul class="farewell-list-services">
+                <li>Discord</li>
+                <li>講座動画</li>
+                <li>各種コンテンツ</li>
+                <li>サロン限定サービス</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="farewell-item">
+            <div class="farewell-num">03</div>
+            <div class="farewell-content">
+              <h3>再入会について</h3>
+              <p>退会後に再入会をご希望の場合は、新規入会と同様の手続きおよび参加費用が必要となります。期間限定の特典等は適用されませんので、ご注意ください。</p>
+            </div>
+          </div>
+
+          <div class="farewell-item">
+            <div class="farewell-num">04</div>
+            <div class="farewell-content">
+              <h3>退会申請方法</h3>
+              <p>下記公式LINEに、以下の内容をお送りください。退会理由は任意ですが、今後のサービス改善のためにお聞かせいただけると幸いです。</p>
+              <ul class="farewell-form-list">
+                <li>お名前（フルネーム）</li>
+                <li>登録メールアドレス</li>
+                <li>Discord表示名</li>
+                <li>退会理由（任意）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="farewell-cta">
+          <div class="farewell-cta-eyebrow">Official LINE</div>
+          <h3>退会のご連絡は、こちらから</h3>
+          <p>公式LINEに必要事項を送信してください。<br>2〜3営業日以内に対応させていただきます。</p>
+          <a href="https://lin.ee/SrMZJ9D" target="_blank" rel="noopener" class="farewell-cta-btn">
+            RMC公式LINEへ
+            <span class="farewell-cta-btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="farewell-thanks">
+          RMCで共に学んでくださったこと、心より感謝しております。<br>
+          今後のご活躍を、心より応援しております。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTO (Always Open) ===== -->
+  <section class="manifesto-section manifesto" id="manifesto">
+    <div class="manifesto-bg"></div>
+
+    <div class="manifesto-inner">
+      <div class="manifesto-eyebrow reveal">A Manifesto from RMC</div>
+      <div class="manifesto-divider reveal"></div>
+      <h2 class="reveal">
+        <span class="manifesto-line">ここは、あなたが</span>
+        <span class="manifesto-line"><em>「自分の力で未来を変える」</em></span>
+        <span class="manifesto-line">ための、実験場です。</span>
+      </h2>
+      <p class="manifesto-body reveal">
+        REBEL MUSES CRAFTは、ただ学びを積み重ねる場所ではありません。動いた人にしか、見えない景色があります。
+      </p>
+      <span class="manifesto-mark reveal">"</span>
+      <p class="manifesto-body reveal">
+        不安や迷いがあっても、構いません。私たちは、そんな皆さんを心から応援し、全力でサポートします。
+      </p>
+      <p class="manifesto-body reveal">
+        さあ、自分の可能性を信じて、一歩を踏み出しましょう。
+      </p>
+      <div class="manifesto-signature reveal">
+        <div class="manifesto-signature-mark">— Rebel Muses Craft</div>
+        <div class="manifesto-signature-text">Salon Founders & Mentors</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Rebel Muses Craft — The Codex, Vol. I</p>
+    <p>質問・相談は <strong>#雑談、質問部屋</strong> へ</p>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       ACCORDION - Chapter Open / Close
+       ========================================================== */
+    function haptic(pattern = 8) {
+      if ('vibrate' in navigator) { try { navigator.vibrate(pattern); } catch (e) {} }
+    }
+
+    const chapters = document.querySelectorAll('.chapter');
+    const progressEl = document.getElementById('progress-current');
+
+    function updateProgress() {
+      const opened = document.querySelectorAll('.chapter.open').length;
+      if (progressEl) progressEl.textContent = opened;
+    }
+
+    chapters.forEach(chapter => {
+      const header = chapter.querySelector('.chapter-header');
+      if (!header) return;
+
+      header.addEventListener('click', () => {
+        const isOpen = chapter.classList.contains('open');
+        chapter.classList.toggle('open');
+
+        // Haptic feedback
+        haptic(isOpen ? 6 : [8, 30, 12]);
+
+        // Update progress
+        updateProgress();
+
+        // Smooth scroll to chapter top when opening
+        if (!isOpen) {
+          setTimeout(() => {
+            const headerOffset = 80;
+            const targetTop = chapter.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          }, 100);
+        }
+      });
+    });
+
+    /* ==========================================================
+       TACTILE FEEDBACK
+       ========================================================== */
+    function createRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const isTouch = event.touches && event.touches.length > 0;
+      const clientX = isTouch ? event.touches[0].clientX : event.clientX;
+      const clientY = isTouch ? event.touches[0].clientY : event.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const size = Math.max(rect.width, rect.height) * 1.2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${x - size / 2}px`;
+      ripple.style.top = `${y - size / 2}px`;
+      element.appendChild(ripple);
+
+      setTimeout(() => ripple.remove(), 800);
+    }
+
+    const tactileSelectors = [
+      '.chapter-header',
+      '.pillar-card',
+      '.practice-card',
+      '.rule-item',
+      '.step',
+      '.content-rule-block',
+      '.farewell-item'
+    ];
+
+    document.querySelectorAll(tactileSelectors.join(',')).forEach(el => {
+      el.classList.add('tactile');
+
+      el.addEventListener('pointerdown', (e) => {
+        createRipple(e, el);
+        haptic(8);
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty('--touch-x', `${x}%`);
+        el.style.setProperty('--touch-y', `${y}%`);
+      });
+
+      el.addEventListener('pointerenter', () => el.classList.add('glowing'));
+      el.addEventListener('pointerleave', () => el.classList.remove('glowing'));
+    });
+
+    // Pillar quote: stronger haptic
+    document.querySelectorAll('.pillar-quote').forEach(quote => {
+      quote.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        haptic([10, 30, 10]);
+      });
+    });
+
+    // Hero text mouse parallax (PC only)
+    const heroEm = document.querySelector('.hero h1 em');
+    const hero = document.querySelector('.hero');
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    if (heroEm && hero && isFinePointer) {
+      hero.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 14;
+        const y = (e.clientY / window.innerHeight - 0.5) * 8;
+        heroEm.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      hero.addEventListener('mouseleave', () => { heroEm.style.transform = ''; });
+    }
+
+    // Pillar number magnetic
+    document.querySelectorAll('.pillar-card').forEach(card => {
+      const num = card.querySelector('.pillar-num');
+      if (!num || !isFinePointer) return;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.06;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.06;
+        num.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      card.addEventListener('mouseleave', () => { num.style.transform = ''; });
+    });
+
+    // Step number subtle magnetic
+    document.querySelectorAll('.step').forEach(step => {
+      const num = step.querySelector('.step-num');
+      if (!num || !isFinePointer) return;
+      step.addEventListener('mousemove', (e) => {
+        const rect = step.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.025;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.04;
+        num.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      step.addEventListener('mouseleave', () => { num.style.transform = ''; });
+    });
+
+    /* ==========================================================
+       Reveal on scroll
+       ========================================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ==========================================================
+       Header bg on scroll
+       ========================================================== */
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 60) {
+        header.style.background = 'rgba(245, 242, 236, 0.95)';
+      } else {
+        header.style.background = 'rgba(245, 242, 236, 0.85)';
+      }
+    });
+
+    /* ==========================================================
+       First interaction haptic
+       ========================================================== */
+    let firstInteraction = true;
+    document.addEventListener('pointerdown', () => {
+      if (firstInteraction) {
+        haptic([6, 60, 12]);
+        firstInteraction = false;
+      }
+    });
+
+    /* ==========================================================
+       Hash link: open chapter if URL has #chapter
+       ========================================================== */
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target && target.classList.contains('chapter')) {
+        target.classList.add('open');
+        updateProgress();
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
+      }
+    }
+
+    /* ==========================================================
+       SEARCH FUNCTIONALITY
+       ========================================================== */
+    const searchToggle = document.getElementById('searchToggle');
+    const searchPanel = document.getElementById('searchPanel');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchClose = document.getElementById('searchClose');
+    const searchResults = document.getElementById('searchResults');
+
+    // Build search index from all searchable text in chapters
+    const chapterDataList = [];
+    document.querySelectorAll('.chapter').forEach(chapter => {
+      const id = chapter.id;
+      const num = chapter.querySelector('.chapter-num')?.textContent.trim() || '';
+      const title = chapter.querySelector('.chapter-title')?.textContent.trim() || '';
+      const preview = chapter.querySelector('.chapter-preview')?.textContent.trim() || '';
+
+      // Collect all text-bearing elements within the chapter body
+      const textElements = chapter.querySelectorAll(
+        '.chapter-body h3, .chapter-body p, .chapter-body li, .chapter-body .pillar-quote, .chapter-body .practice-example, .chapter-body .step-eyebrow, .chapter-body .pillar-eyebrow, .chapter-body .farewell-example-box'
+      );
+
+      const textNodes = [];
+      textElements.forEach(el => {
+        textNodes.push({
+          element: el,
+          original: el.innerHTML
+        });
+      });
+
+      // Also include the chapter title and preview
+      const headerEl = chapter.querySelector('.chapter-title');
+      const previewEl = chapter.querySelector('.chapter-preview');
+      if (headerEl) textNodes.push({ element: headerEl, original: headerEl.innerHTML });
+      if (previewEl) textNodes.push({ element: previewEl, original: previewEl.innerHTML });
+
+      chapterDataList.push({
+        id, num, title, preview, chapter, textNodes
+      });
+    });
+
+    // Open search panel
+    function openSearch() {
+      searchPanel.classList.add('open');
+      searchOverlay.classList.add('open');
+      document.body.classList.add('search-active');
+      haptic(10);
+      setTimeout(() => searchInput.focus(), 200);
+    }
+
+    // Close search panel (パネルだけ閉じて、ハイライトは保持)
+    function closeSearch() {
+      searchPanel.classList.remove('open');
+      searchOverlay.classList.remove('open');
+      document.body.classList.remove('search-active');
+      haptic(6);
+      // 注: ハイライトとクエリは残す。完全終了は exitSearch() で。
+    }
+
+    // Exit search completely (ハイライトもクエリもリセット)
+    function exitSearch() {
+      searchPanel.classList.remove('open');
+      searchOverlay.classList.remove('open');
+      document.body.classList.remove('search-active');
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      clearAllHighlights();
+      resetSearchResults();
+      hideSearchBanner();
+      currentMatches = [];
+      currentMatchIndex = 0;
+      haptic(6);
+    }
+
+    // Search banner display
+    const searchBanner = document.getElementById('searchActiveBanner');
+    const searchBannerQuery = document.getElementById('searchActiveQuery');
+    const searchBannerCounter = document.getElementById('searchActiveCounter');
+    const searchNavPrev = document.getElementById('searchNavPrev');
+    const searchNavNext = document.getElementById('searchNavNext');
+    const searchBannerClose = document.getElementById('searchBannerClose');
+
+    let currentMatches = [];
+    let currentMatchIndex = 0;
+
+    function showSearchBanner(query) {
+      searchBannerQuery.textContent = query;
+      updateBannerCounter();
+      searchBanner.classList.add('visible');
+    }
+
+    function hideSearchBanner() {
+      searchBanner.classList.remove('visible');
+    }
+
+    function updateBannerCounter() {
+      if (currentMatches.length === 0) {
+        searchBannerCounter.textContent = '0 件';
+      } else {
+        searchBannerCounter.textContent = `${currentMatchIndex + 1} / ${currentMatches.length}`;
+      }
+    }
+
+    function setActiveMatch(index, scroll = true) {
+      // Remove active from all
+      document.querySelectorAll('mark.search-highlight.active').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      if (currentMatches.length === 0) return;
+
+      // Wrap index
+      if (index < 0) index = currentMatches.length - 1;
+      if (index >= currentMatches.length) index = 0;
+      currentMatchIndex = index;
+
+      const target = currentMatches[currentMatchIndex];
+      if (!target) return;
+
+      target.classList.add('active');
+      updateBannerCounter();
+
+      if (scroll) {
+        // スクロール時のオフセットをバナーの分も考慮
+        const rect = target.getBoundingClientRect();
+        const offset = window.pageYOffset + rect.top - 180;
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      }
+    }
+
+    function navigateToNextMatch(direction) {
+      if (currentMatches.length === 0) return;
+      const newIndex = currentMatchIndex + direction;
+      setActiveMatch(newIndex);
+      haptic(8);
+    }
+
+    searchNavPrev.addEventListener('click', () => navigateToNextMatch(-1));
+    searchNavNext.addEventListener('click', () => navigateToNextMatch(1));
+    searchBannerClose.addEventListener('click', exitSearch);
+
+    // Reset to default suggestions
+    function resetSearchResults() {
+      searchResults.innerHTML = `
+        <div class="search-suggestions">
+          <div class="search-suggestion-label">よく検索される項目</div>
+          <button class="search-suggestion" data-query="退会">退会</button>
+          <button class="search-suggestion" data-query="自己紹介">自己紹介</button>
+          <button class="search-suggestion" data-query="月報">月報</button>
+          <button class="search-suggestion" data-query="添削">添削</button>
+          <button class="search-suggestion" data-query="動画">動画教材</button>
+          <button class="search-suggestion" data-query="LINE">公式LINE</button>
+          <button class="search-suggestion" data-query="目標">目標</button>
+        </div>
+      `;
+      attachSuggestionHandlers();
+    }
+
+    // Suggestion buttons
+    function attachSuggestionHandlers() {
+      document.querySelectorAll('.search-suggestion').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.query;
+          searchInput.value = q;
+          searchClear.classList.add('visible');
+          performSearch();
+          haptic(8);
+        });
+      });
+    }
+    attachSuggestionHandlers();
+
+    // Escape regex special chars
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Clear all highlights and restore original HTML
+    function clearAllHighlights() {
+      chapterDataList.forEach(ch => {
+        ch.textNodes.forEach(node => {
+          node.element.innerHTML = node.original;
+        });
+      });
+    }
+
+    // Highlight occurrences in element
+    function highlightInElement(el, query) {
+      // Walk text nodes only (preserve HTML structure)
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => {
+          if (node.parentElement.tagName === 'MARK') return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) textNodes.push(node);
+
+      const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
+      textNodes.forEach(textNode => {
+        const text = textNode.nodeValue;
+        if (!regex.test(text)) return;
+        regex.lastIndex = 0;
+
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+        const regexGlobal = new RegExp(`(${escapeRegex(query)})`, 'gi');
+        while ((match = regexGlobal.exec(text)) !== null) {
+          if (match.index > lastIndex) {
+            frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          }
+          const mark = document.createElement('mark');
+          mark.className = 'search-highlight';
+          mark.textContent = match[0];
+          frag.appendChild(mark);
+          lastIndex = match.index + match[0].length;
+        }
+        if (lastIndex < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    // Perform search
+    let searchTimeout;
+    let lastSearchQuery = '';
+    function performSearch() {
+      const rawQuery = searchInput.value.trim();
+      lastSearchQuery = rawQuery;
+      clearAllHighlights();
+
+      if (!rawQuery) {
+        resetSearchResults();
+        searchClear.classList.remove('visible');
+        return;
+      }
+
+      searchClear.classList.add('visible');
+      const query = rawQuery.toLowerCase();
+
+      const matches = [];
+      let totalMatchCount = 0;
+
+      chapterDataList.forEach(ch => {
+        let chapterMatches = 0;
+
+        // Check title
+        if (ch.title.toLowerCase().includes(query) ||
+            ch.preview.toLowerCase().includes(query)) {
+          chapterMatches++;
+        }
+
+        // Check all text nodes
+        ch.textNodes.forEach(node => {
+          const text = node.element.textContent.toLowerCase();
+          if (text.includes(query)) {
+            chapterMatches++;
+            highlightInElement(node.element, rawQuery);
+          }
+        });
+
+        if (chapterMatches > 0) {
+          matches.push({ ...ch, count: chapterMatches });
+          totalMatchCount += chapterMatches;
+        }
+      });
+
+      // Render results
+      if (matches.length === 0) {
+        searchResults.innerHTML = `
+          <div class="search-no-result">
+            「<strong>${escapeHtml(rawQuery)}</strong>」に一致する内容は見つかりませんでした。<br>
+            別のキーワードで検索してみてください。
+          </div>
+        `;
+        haptic([6, 30, 6]);
+      } else {
+        const itemsHtml = matches.map(m => `
+          <a href="#${m.id}" class="search-result-item" data-chapter-id="${m.id}">
+            <span class="search-result-item-num">${m.num}</span>
+            <span class="search-result-item-title">${escapeHtml(m.title)}</span>
+            <span class="search-result-item-count">${m.count} 件</span>
+          </a>
+        `).join('');
+
+        searchResults.innerHTML = `
+          <div class="search-result-summary">
+            <strong>${matches.length}</strong> 章で <strong>${totalMatchCount}</strong> 件見つかりました
+          </div>
+          <div class="search-result-chapters">${itemsHtml}</div>
+        `;
+
+        // Click handlers for result items: open chapter + jump to first match in chapter
+        document.querySelectorAll('.search-result-item').forEach(item => {
+          item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const chapterId = item.dataset.chapterId;
+            const chapter = document.getElementById(chapterId);
+            if (chapter) {
+              chapter.classList.add('open');
+              updateProgress();
+              haptic([8, 30, 12]);
+
+              // パネルを閉じる（ハイライトとクエリは保持）
+              closeSearch();
+
+              // 章開閉アニメ後にバナー表示＆該当箇所へジャンプ
+              setTimeout(() => {
+                // この章内のマッチだけ抽出してアクティブ対象に
+                const matchesInChapter = Array.from(
+                  chapter.querySelectorAll('mark.search-highlight')
+                );
+
+                // 全マッチリストを再構築（章をまたいで移動できるように、全章の順番）
+                currentMatches = Array.from(
+                  document.querySelectorAll('mark.search-highlight')
+                );
+
+                // この章の最初のマッチのインデックスを探す
+                if (matchesInChapter.length > 0) {
+                  currentMatchIndex = currentMatches.indexOf(matchesInChapter[0]);
+                  showSearchBanner(lastSearchQuery);
+                  setActiveMatch(currentMatchIndex, true);
+                } else {
+                  // マッチがない場合は章の頭にスクロール
+                  const targetTop = chapter.getBoundingClientRect().top + window.pageYOffset - 80;
+                  window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                }
+              }, 350);
+            }
+          });
+        });
+
+        haptic(6);
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Event listeners
+    searchToggle.addEventListener('click', openSearch);
+    searchClose.addEventListener('click', closeSearch);
+    searchOverlay.addEventListener('click', closeSearch);
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      performSearch();
+    });
+
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(performSearch, 200);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // ESC: パネル開いてれば閉じる、バナー出てれば終了
+      if (e.key === 'Escape') {
+        if (searchPanel.classList.contains('open')) {
+          closeSearch();
+        } else if (searchBanner.classList.contains('visible')) {
+          exitSearch();
+        }
+      }
+      // Cmd/Ctrl + K to open search
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        if (searchPanel.classList.contains('open')) {
+          closeSearch();
+        } else {
+          openSearch();
+        }
+      }
+      // バナー表示中にEnter/F3で次マッチ、Shift+Enterで前マッチ
+      if (searchBanner.classList.contains('visible') && !searchPanel.classList.contains('open')) {
+        if (e.key === 'F3' || (e.key === 'Enter' && !e.shiftKey && document.activeElement === document.body)) {
+          e.preventDefault();
+          navigateToNextMatch(1);
+        } else if ((e.key === 'F3' && e.shiftKey) || (e.key === 'Enter' && e.shiftKey && document.activeElement === document.body)) {
+          e.preventDefault();
+          navigateToNextMatch(-1);
+        }
+      }
+    });
+
+    // 検索パネル内でEnter押すと最初のマッチへジャンプ
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        // 最初のマッチを含む章を探して、そこにジャンプ
+        const firstMatchInPage = document.querySelector('mark.search-highlight');
+        if (firstMatchInPage) {
+          const chapter = firstMatchInPage.closest('.chapter');
+          if (chapter && !chapter.classList.contains('open')) {
+            chapter.classList.add('open');
+            updateProgress();
+          }
+          closeSearch();
+          setTimeout(() => {
+            currentMatches = Array.from(document.querySelectorAll('mark.search-highlight'));
+            currentMatchIndex = 0;
+            showSearchBanner(lastSearchQuery);
+            setActiveMatch(0, true);
+            haptic([8, 30, 12]);
+          }, 350);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
